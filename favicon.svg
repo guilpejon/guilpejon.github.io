@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="8" fill="#0f111a"/>
-  <text x="16" y="22" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#6c63ff" text-anchor="middle" letter-spacing="-0.5">gp</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><clipPath id="r"><rect width="40" height="40" rx="9"/></clipPath><g clip-path="url(#r)"><path fill="#ffd43b" d="M0 0h8v40H0z"/><path fill="#2563eb" d="M8 0h8v40H8z"/><path fill="#14151b" d="M16 0h8v40h-8z"/><path fill="#eff87a" d="M24 0h8v40h-8z"/><path fill="#ff4fa3" d="M32 0h8v40h-8z"/></g></svg>

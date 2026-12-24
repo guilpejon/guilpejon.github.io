@@ -1,344 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guilherme Pejon — Projects</title>
-  <meta name="description" content="A collection of side projects: music tools, personal finance tracking, and guitar tabs." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Pejon</title>
+<meta name="description" content="Web apps by Guilherme Pejon: guitar tabs, piano lessons, personal finance, supermarket prices and a band's setlist.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guilherme Pejon">
+<meta property="og:description" content="Five web apps, shown running.">
+<meta property="og:url" content="https://guilpejon.github.io/">
+<meta property="og:image" content="https://guilpejon.github.io/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0;margin:0}
+:root{color-scheme:light;--ink:#15141a}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:400 17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.wrap{width:min(1320px,100% - clamp(32px,8vw,128px));margin-inline:auto}
 
-    :root {
-      --bg: #08090d;
-      --surface: #0f111a;
-      --surface-hover: #141726;
-      --border: #1e2235;
-      --border-hover: #2e3450;
-      --text: #e8eaf0;
-      --muted: #6b7094;
-      --accent: #6c63ff;
-      --accent-2: #a78bfa;
-    }
+/* hero */
+.hero{overflow:hidden;padding-top:clamp(28px,4vw,56px)}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px}
+h1{font-size:clamp(46px,8.4vw,124px);font-weight:800;line-height:.92;letter-spacing:-.045em}
+.intro p{max-width:21em;font-size:clamp(17px,1.5vw,21px);line-height:1.45}
+.intro p a{font-weight:700;text-underline-offset:3px}
+.phones{display:flex;justify-content:center;gap:clamp(10px,1.8vw,28px);margin-top:clamp(36px,5vw,72px);height:clamp(300px,33vw,500px)}
+.phones a{flex:0 0 clamp(148px,17.5vw,250px);align-self:start;border-radius:clamp(22px,2.6vw,36px);padding:clamp(5px,.55vw,8px);background:#15141a;box-shadow:0 18px 40px -14px #15141a66;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.phones a:nth-child(even){margin-top:clamp(28px,4vw,60px)}
+.phones a:hover{transform:translateY(-14px)}
+.phones img{width:100%;height:auto;border-radius:clamp(17px,2.1vw,29px)}
 
-    html {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
+/* projects */
+.project{background:var(--bg);color:var(--fg);padding-block:clamp(56px,8vw,120px)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:center}
+.project:nth-of-type(odd) .row{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.project:nth-of-type(odd) .copy{order:2}
+h2{font-size:clamp(36px,4.3vw,62px);font-weight:800;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.copy p{margin-top:18px;max-width:32em}
+.copy .what{font-size:clamp(19px,1.6vw,22px);line-height:1.4;font-weight:500}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:28px}
+.links a{font-weight:700;padding-block:10px;text-underline-offset:4px}
+.links .go{background:var(--btn);color:var(--btnfg);padding:12px 22px;border-radius:99px;text-decoration:none;transition:transform .2s}
+.links .go:hover{transform:translateY(-2px)}
+.window{border-radius:14px;overflow:hidden;background:var(--bar);color:var(--barfg);box-shadow:0 0 0 1px var(--edge),0 34px 70px -30px #000a}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;padding-left:16px;font-size:14px;font-weight:500}
+.bar button{font:inherit;color:inherit;background:none;border:0;height:44px;padding:0 16px;cursor:pointer}
+.bar button:focus-visible{outline-offset:-6px}
+video{width:100%;height:auto;aspect-ratio:16/10;background:var(--bar)}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+.tabsbase{--bg:#ffd43b;--fg:#1b1428;--btn:#1b1428;--btnfg:#fff;--bar:#1b1428;--barfg:#fff;--edge:#1b1428}
+.piano{--bg:#2360e8;--fg:#fff;--btn:#fff;--btnfg:#173f9c;--bar:#fff;--barfg:#15141a;--edge:#0000}
+.grana{--bg:#0f1015;--fg:#f1f1f6;--btn:#6259f5;--btnfg:#fff;--bar:#23242e;--barfg:#f1f1f6;--edge:#383a48}
+.cestin{--bg:#eff87a;--fg:#1e3a2b;--btn:#1e3a2b;--btnfg:#eff87a;--bar:#1e3a2b;--barfg:#fff;--edge:#1e3a2b}
+.offthemap{--bg:#ff4fa3;--fg:#14142b;--btn:#14142b;--btnfg:#fff;--bar:#14142b;--barfg:#fff;--edge:#14142b}
 
-    /* Subtle grid background */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 48px 48px;
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 0;
-    }
+/* playable keyboard */
+.keys{position:relative;display:flex;height:clamp(150px,15vw,190px);margin-top:30px;max-width:460px;touch-action:manipulation}
+.keys button{font:700 14px/1 inherit;font-family:inherit;border:0;cursor:pointer;display:flex;align-items:end;justify-content:center;padding:0 0 12px;-webkit-tap-highlight-color:transparent}
+.keys .w{flex:1;background:#fff;color:#15141a;border-radius:0 0 8px 8px;box-shadow:inset -1px 0 #b9c4dc,inset 0 -5px #d5ddee}
+.keys .b{position:absolute;top:0;width:7.6%;height:60%;margin-left:-3.8%;background:#15141a;border-radius:0 0 6px 6px;z-index:1}
+.keys .on{background:#ffd43b;box-shadow:none}
+.keys button:focus-visible{outline-color:#ff4fa3;outline-offset:-3px;z-index:2}
+.copy .heard{margin-top:12px;font-size:15px;min-height:1.6em}
 
-    /* Radial glow */
-    body::after {
-      content: '';
-      position: fixed;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 600px;
-      background: radial-gradient(ellipse at center, rgba(108, 99, 255, 0.12) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
+footer{padding-block:clamp(48px,6vw,88px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:baseline}
+footer a{font-size:clamp(24px,3.2vw,44px);font-weight:800;letter-spacing:-.03em;text-underline-offset:6px;text-decoration-thickness:3px}
 
-    main {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 80px 24px 64px;
-      max-width: 900px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 72px;
-    }
-
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      margin: 0 auto 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface);
-      color: var(--accent);
-    }
-
-    h1 {
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      font-size: 0.95rem;
-      color: var(--muted);
-      font-weight: 400;
-      line-height: 1.6;
-      max-width: 360px;
-      margin: 0 auto;
-    }
-
-    /* Projects grid */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      width: 100%;
-    }
-
-    .card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at top left, rgba(108, 99, 255, 0.06) 0%, transparent 60%);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-2);
-      flex-shrink: 0;
-      background: rgba(108, 99, 255, 0.06);
-    }
-
-    .card-arrow {
-      color: var(--muted);
-      transition: color 0.2s, transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .card:hover .card-arrow {
-      color: var(--accent-2);
-      transform: translate(2px, -2px);
-    }
-
-    .card-tag {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .card h2 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .card-url {
-      font-size: 0.75rem;
-      color: var(--border-hover);
-      margin-top: auto;
-      font-family: 'SF Mono', 'Fira Mono', monospace;
-      transition: color 0.2s;
-    }
-
-    .card:hover .card-url {
-      color: var(--accent);
-    }
-
-    /* Footer */
-    footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 24px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    footer a:hover {
-      color: var(--text);
-    }
-
-    @media (max-width: 600px) {
-      main {
-        padding: 56px 16px 48px;
-      }
-
-      header {
-        margin-bottom: 48px;
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+@media(max-width:860px){
+ .row,.project:nth-of-type(odd) .row{grid-template-columns:minmax(0,1fr)}
+ .project:nth-of-type(odd) .copy{order:0}
+ .project .window{margin-inline:-8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
 
-  <main>
-    <header>
-      <div class="avatar">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
-        </svg>
-      </div>
-      <h1>Guilherme Pejon</h1>
-      <p class="subtitle">Building small tools for music, finance, and the web. Here are a few projects.</p>
-    </header>
+<header class="hero">
+  <div class="wrap intro">
+    <h1>Guilherme<br>Pejon</h1>
+    <p>I build web apps for things I do: playing music, watching my money and buying groceries. All five are live. The code I share is on <a href="https://github.com/guilpejon">GitHub</a>.</p>
+  </div>
+  <nav class="phones" aria-label="Projects">
+    <a href="#pianotriads"><img src="media/pianotriads-phone.webp" width="520" height="1125" alt="Piano Triads"></a>
+    <a href="#cestin"><img src="media/cestin-phone.webp" width="520" height="1125" alt="Cestin"></a>
+    <a href="#tabsbase"><img src="media/tabsbase-phone.webp" width="520" height="1125" alt="TabsBase"></a>
+    <a href="#monitoresuagrana"><img src="media/monitoresuagrana-phone.webp" width="520" height="1125" alt="Monitore sua Grana"></a>
+    <a href="#offthemap"><img src="media/offthemap-phone.webp" width="520" height="1125" alt="Off The Map"></a>
+  </nav>
+</header>
 
-    <section class="projects">
+<main>
+<section class="project tabsbase" id="tabsbase"><div class="wrap row">
+  <div class="copy">
+    <h2>TabsBase</h2>
+    <p class="what">Find a song, see the chords, play along.</p>
+    <p>Guitar, bass, ukulele and cavaquinho tabs in one search. Every chord has a diagram for your instrument, and the page scrolls by itself while your hands are busy.</p>
+    <div class="links"><a class="go" href="https://www.tabsbase.com">Open TabsBase</a></div>
+  </div>
+  <div class="window"><div class="bar"><span>tabsbase.com</span></div>
+    <video muted loop playsinline preload="none" width="1440" height="900" poster="media/tabsbase.webp" src="media/tabsbase.mp4" aria-label="Searching for Stairway to Heaven, switching the chord diagrams between instruments, then auto-scrolling the tab"></video></div>
+</div></section>
 
-      <!-- TabsBase -->
-      <a href="https://www.tabsbase.com" target="_blank" rel="noopener" class="card">
-        <div class="card-top">
-          <div class="card-icon">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
-            </svg>
-          </div>
-          <div class="card-arrow">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
-            </svg>
-          </div>
-        </div>
-        <span class="card-tag">Music</span>
-        <h2>TabsBase</h2>
-        <p>Search millions of guitar, bass, ukulele, and piano tabs from a single place. Find chords and tabs by artist or song.</p>
-        <span class="card-url">tabsbase.com</span>
-      </a>
+<section class="project piano" id="pianotriads"><div class="wrap row">
+  <div class="copy">
+    <h2>Piano Triads</h2>
+    <p class="what">Chords, scales and ear training you learn by pressing keys.</p>
+    <p>Lessons, timed practice rounds and an interactive circle of fifths. It also works offline. Try a chord here:</p>
+    <div class="keys" id="keys" role="group" aria-label="Playable piano, one octave"></div>
+    <p class="heard" id="heard" aria-live="polite">Each key plays the major triad built on it.</p>
+    <div class="links"><a class="go" href="https://www.pianotriads.com">Open Piano Triads</a><a href="https://github.com/guilpejon/piano-triads">Source</a></div>
+  </div>
+  <div class="window"><div class="bar"><span>pianotriads.com</span></div>
+    <video muted loop playsinline preload="none" width="1440" height="900" poster="media/pianotriads.webp" src="media/pianotriads.mp4" aria-label="Choosing keys on the circle of fifths, then building chords on a keyboard in a timed round"></video></div>
+</div></section>
 
-      <!-- Piano Triads -->
-      <a href="https://www.pianotriads.com" target="_blank" rel="noopener" class="card">
-        <div class="card-top">
-          <div class="card-icon">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
-            </svg>
-          </div>
-          <div class="card-arrow">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
-            </svg>
-          </div>
-        </div>
-        <span class="card-tag">Education</span>
-        <h2>Piano Triads</h2>
-        <p>Learn piano chords, scales, and music theory through interactive lessons and ear training exercises. Works offline as a PWA.</p>
-        <span class="card-url">pianotriads.com</span>
-      </a>
+<section class="project grana" id="monitoresuagrana"><div class="wrap row">
+  <div class="copy">
+    <h2>Monitore sua Grana</h2>
+    <p class="what">Your whole financial life on one dashboard.</p>
+    <p>Expenses, income, card bills, investments and belongings, with a projection of how the month will end. Free, in Portuguese, English and Spanish.</p>
+    <div class="links"><a class="go" href="https://www.monitoresuagrana.com.br">Open Monitore sua Grana</a></div>
+  </div>
+  <div class="window"><div class="bar"><span>monitoresuagrana.com.br, sample data</span></div>
+    <video muted loop playsinline preload="none" width="1440" height="900" poster="media/monitoresuagrana.webp" src="media/monitoresuagrana.mp4" aria-label="Moving through the dashboard, monthly projection, expenses, credit cards and investments, using sample data"></video></div>
+</div></section>
 
-      <!-- Monitore sua Grana -->
-      <a href="https://www.monitoresuagrana.com.br" target="_blank" rel="noopener" class="card">
-        <div class="card-top">
-          <div class="card-icon">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
-            </svg>
-          </div>
-          <div class="card-arrow">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
-            </svg>
-          </div>
-        </div>
-        <span class="card-tag">Finance</span>
-        <h2>Monitore sua Grana</h2>
-        <p>Track income, expenses, and investments in one place. Dashboards and charts to keep your personal finances under control.</p>
-        <span class="card-url">monitoresuagrana.com.br</span>
-      </a>
+<section class="project cestin" id="cestin"><div class="wrap row">
+  <div class="copy">
+    <h2>Cestin</h2>
+    <p class="what">Which supermarket is cheapest for your list?</p>
+    <p>Build a shopping list and Cestin totals it at every store. It compares around 40,000 products from nine supermarkets in São Carlos, Brazil, and recognises the same item from one shop to the next.</p>
+    <div class="links"><a class="go" href="https://cestin.com.br">Open Cestin</a></div>
+  </div>
+  <div class="window"><div class="bar"><span>cestin.com.br</span></div>
+    <video muted loop playsinline preload="none" width="1440" height="900" poster="media/cestin.webp" src="media/cestin.mp4" aria-label="Adding coffee, rice, milk and olive oil to a list, then ranking supermarkets by the total price"></video></div>
+</div></section>
 
-    </section>
-  </main>
+<section class="project offthemap" id="offthemap"><div class="wrap row">
+  <div class="copy">
+    <h2>Off The Map</h2>
+    <p class="what">My band’s rehearsal room, as a website.</p>
+    <p>Every song we play, grouped by rehearsal and sortable by length, tempo or key, plus a searchable songbook for whoever forgot the words.</p>
+    <div class="links"><a class="go" href="https://offthemap.guilpejon.app">Open Off The Map</a><a href="https://github.com/guilpejon/offthemap">Source</a></div>
+  </div>
+  <div class="window"><div class="bar"><span>offthemap.guilpejon.app</span></div>
+    <video muted loop playsinline preload="none" width="1440" height="900" poster="media/offthemap.webp" src="media/offthemap.mp4" aria-label="Browsing the band's song statistics, sorting a setlist and searching the songbook"></video></div>
+</div></section>
+</main>
 
-  <footer>
-    <a href="https://github.com/guilpejon" target="_blank" rel="noopener">github.com/guilpejon</a>
-  </footer>
+<footer><div class="wrap"><a href="https://github.com/guilpejon">github.com/guilpejon</a></div></footer>
 
+<script>
+{
+  // Recordings play only while on screen, and can always be paused.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new IntersectionObserver(es => { for (const e of es) {
+    const v = e.target;
+    v.visible = e.isIntersecting;
+    v.visible && !v.stopped ? v.play().catch(() => {}) : v.pause();
+  } }, { threshold: .35 });
+  for (const v of document.querySelectorAll('video')) {
+    const b = document.createElement('button');
+    const label = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', b.textContent + ' recording'); };
+    b.type = 'button';
+    v.stopped = still;
+    b.onclick = () => { v.stopped = !v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
+    v.onplay = v.onpause = label;
+    label();
+    v.previousElementSibling.append(b);
+    seen.observe(v);
+  }
+
+  // One octave of piano: each key plays its major triad.
+  const names = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'], black = [1,3,6,8,10];
+  const spelled = ['C E G','C♯ E♯ G♯','D F♯ A','E♭ G B♭','E G♯ B','F A C','F♯ A♯ C♯','G B D','A♭ C E♭','A C♯ E','B♭ D F','B D♯ F♯'];
+  const box = document.getElementById('keys'), heard = document.getElementById('heard');
+  let ctx, timer, whites = 0;
+  const keys = names.map((n, i) => {
+    const k = document.createElement('button'), isBlack = black.includes(i);
+    k.type = 'button';
+    k.className = isBlack ? 'b' : 'w';
+    k.setAttribute('aria-label', n + ' major');
+    if (isBlack) k.style.left = whites / 7 * 100 + '%'; else { k.textContent = n; whites++; }
+    k.onclick = () => play(i);
+    box.append(k);
+    return k;
+  });
+  function play(root) {
+    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    clearTimeout(timer);
+    keys.forEach(k => k.classList.remove('on'));
+    [0, 4, 7].forEach((step, n) => {
+      keys[(root + step) % 12].classList.add('on');
+      const t = ctx.currentTime + n * .035, f = 261.63 * 2 ** ((root + step) / 12);
+      [[1, .16], [2, .05], [3, .02]].forEach(([h, vol]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = f * h;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(vol, t + .008);
+        g.gain.exponentialRampToValueAtTime(.0001, t + 1.6 / h);
+        o.connect(g).connect(ctx.destination);
+        o.start(t); o.stop(t + 1.7);
+      });
+    });
+    heard.textContent = `${names[root]} major: ${spelled[root]}`;
+    timer = setTimeout(() => keys.forEach(k => k.classList.remove('on')), 1400);
+  }
+}
+</script>
 </body>
 </html>
